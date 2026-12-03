@@ -342,7 +342,12 @@ classdef SpindleDetectorClass < handle
             %timing to be the middle of the event
             eventDiffs = spindleEventsMinLimit(2:end)-spindleEventsMaxLimit(1:end-1);
             %find only events for which enough far apart
-            differentEvents = [0 find(eventDiffs'>obj.minDistBetweenEvents*obj.samplingRate) length(spindleEventsMinLimit)];
+            if isempty(spindleEventsMinLimit)
+                %no candidate events - return empty outputs
+                differentEvents = 0;
+            else
+                differentEvents = [0 find(eventDiffs'>obj.minDistBetweenEvents*obj.samplingRate) length(spindleEventsMinLimit)];
+            end
             spindleTimes = zeros(1,length(differentEvents)-1);
             
             spindleStats = struct('startTime',[],'endTime',[],'duration',[],'peakEnergy',[],'peakTime',[],'sigmaPower',[],'freqSpindle',[],'currentStage',[]);
